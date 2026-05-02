@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Sách lật: Ếch ngồi đáy giếng</title>
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #d8f3dc, #b7e4c7, #95d5b2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial;
+}
+
+.book {
+    width: 460px;
+    height: 650px;
+    position: relative;
+    perspective: 2000px;
+}
+
+.page {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background: #fffdf2;
+    border-radius: 0 18px 18px 0;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+    transform-origin: left;
+    transition: transform 0.8s;
+    backface-visibility: hidden;
+    padding: 25px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    border-left: 6px solid #52b788;
+}
+
+.page img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+h1 {
+    text-align: center;
+    color: #1b5e20;
+}
+
+h2 {
+    text-align: center;
+    color: #2d6a4f;
+}
+
+p {
+    text-align: justify;
+    flex-grow: 1;
+    color: #333;
+    line-height: 1.5;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    padding: 10px 18px;
+    background: #40916c;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1b4332;
+}
+
+.flipped {
+    transform: rotateY(-180deg);
+}
+</style>
+</head>
+
+<body>
+
+<div class="book">
+
+<!-- BÌA -->
+<div class="page" id="p0" style="z-index:10;">
+    <h1>ẾCH NGỒI ĐÁY GIẾNG</h1>
+    <img src="image_bia.jpg">
+    <p style="text-align:center; font-style:italic;">
+        Câu chuyện dạy bé bài học về sự khiêm tốn
+    </p>
+    <div class="controls">
+        <span></span>
+        <button onclick="next(0)">Bắt đầu ➜</button>
+    </div>
+</div>
+
+<!-- 1 -->
+<div class="page" id="p1" style="z-index:9;">
+    <h2>1. Cuộc sống trong giếng</h2>
+    <img src="image_1.jpg">
+    <p>Có một chú ếch sống dưới đáy giếng. Xung quanh chỉ có vài con cua, ốc và những sinh vật nhỏ. Ếch nghĩ mình là to lớn nhất.</p>
+    <div class="controls">
+        <button onclick="prev(1)">⬅</button>
+        <button onclick="next(1)">➜</button>
+    </div>
+</div>
+
+<!-- 2 -->
+<div class="page" id="p2" style="z-index:8;">
+    <h2>2. Ếch khoe khoang</h2>
+    <img src="image_2.jpg">
+    <p>Ếch thường xuyên kêu to, tự cho mình là mạnh nhất và chẳng sợ ai.</p>
+    <div class="controls">
+        <button onclick="prev(2)">⬅</button>
+        <button onclick="next(2)">➜</button>
+    </div>
+</div>
+
+<!-- 3 -->
+<div class="page" id="p3" style="z-index:7;">
+    <h2>3. Bầu trời nhỏ bé</h2>
+    <img src="image_3.jpg">
+    <p>Ếch nhìn lên miệng giếng và nghĩ bầu trời chỉ nhỏ bằng cái miệng giếng đó.</p>
+    <div class="controls">
+        <button onclick="prev(3)">⬅</button>
+        <button onclick="next(3)">➜</button>
+    </div>
+</div>
+
+<!-- 4 -->
+<div class="page" id="p4" style="z-index:6;">
+    <h2>4. Mưa lớn</h2>
+    <img src="image_4.jpg">
+    <p>Một ngày mưa to, nước dâng lên đầy giếng và đưa ếch ra ngoài.</p>
+    <div class="controls">
+        <button onclick="prev(4)">⬅</button>
+        <button onclick="next(4)">➜</button>
+    </div>
+</div>
+
+<!-- 5 -->
+<div class="page" id="p5" style="z-index:5;">
+    <h2>5. Thế giới rộng lớn</h2>
+    <img src="image_5.jpg">
+    <p>Ra khỏi giếng, ếch thấy thế giới rất rộng lớn với nhiều con vật to lớn hơn mình.</p>
+    <div class="controls">
+        <button onclick="prev(5)">⬅</button>
+        <button onclick="next(5)">➜</button>
+    </div>
+</div>
+
+<!-- 6 -->
+<div class="page" id="p6" style="z-index:4;">
+    <h2>6. Kiêu ngạo ngoài giếng</h2>
+    <img src="image_6.jpg">
+    <p>Ếch vẫn giữ thói quen kiêu ngạo, nhảy nghênh ngang ngoài đường mà không để ý xung quanh.</p>
+    <div class="controls">
+        <button onclick="prev(6)">⬅</button>
+        <button onclick="next(6)">➜</button>
+    </div>
+</div>
+
+<!-- 7 -->
+<div class="page" id="p7" style="z-index:3;">
+    <h2>7. Gặp nguy hiểm</h2>
+    <img src="image_7.jpg">
+    <p>Do quá kiêu ngạo và không quan sát, ếch nhảy ra giữa đường và bị một con vật lớn giẫm phải.</p>
+    <div class="controls">
+        <button onclick="prev(7)">⬅</button>
+        <button onclick="next(7)">➜</button>
+    </div>
+</div>
+
+<!-- 8 -->
+<div class="page" id="p8" style="z-index:2;">
+    <h2>8. Bài học</h2>
+    <img src="image_8.jpg">
+    <p>Qua đó cho thấy: Không nên kiêu ngạo, cần hiểu biết và quan sát thế giới xung quanh.</p>
+    <div class="controls">
+        <button onclick="prev(8)">⬅</button>
+        <button onclick="location.reload()">↺</button>
+    </div>
+</div>
+
+</div>
+
+<script>
+function next(n) {
+    let p = document.getElementById("p" + n);
+    p.classList.add("flipped");
+    setTimeout(() => { p.style.zIndex = n; }, 400);
+}
+
+function prev(n) {
+    let p = document.getElementById("p" + (n - 1));
+    p.classList.remove("flipped");
+    p.style.zIndex = 10 - n + 1;
+}
+</script>
+
+</body>
+</html>
